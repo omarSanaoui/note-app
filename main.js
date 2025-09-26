@@ -98,12 +98,14 @@ const searchInput = document.querySelector(".search_input");
 searchInput.addEventListener("input", searchResult);
 
 function searchResult(){
-  const inputValue = searchInput.value.toLowerCase();
+  const inputValue = searchInput.value.trim();
+  const pattern = new RegExp(inputValue,"i")
   const resultSearch = data.filter((note) => {
-    return note.text.toLowerCase().includes(inputValue);
+    return pattern.test(note.text);
   });
   createNote(resultSearch)
 }
+
 const filterAllBtn = document.querySelector(".btn-gray");
 const filterDoneBtn = document.querySelector(".btn-green");
 const filterPendingBtn = document.querySelector(".btn-yellow");
@@ -112,27 +114,10 @@ filterAllBtn.addEventListener("click", () => {
   createNote(data);
 })
 filterDoneBtn.addEventListener("click", () => {
-  let doneNote;
-  if(inputActive){
-    doneNote = data.filter((note)=>note.status == "note-done" && note.text.toLowerCase().includes(inputValue))
-  }else{
     doneNote = data.filter((note => note.status == "note-done"));
-  }
-  createNote(doneNote);
+    createNote(doneNote);
 })
 filterPendingBtn.addEventListener("click", () => {
-  let PendingNote;
-  if(inputActive){
-    PendingNote = data.filter((note)=>note.status == "note-pending" && note.text.toLowerCase().includes(inputValue))
-  }else{
     PendingNote = data.filter((note => note.status == "note-pending"));
-  }
-  createNote(PendingNote);
-})
-let inputActive = false;
-searchInput.addEventListener("focus",() => {
-  inputActive = true;
-})
-searchInput.addEventListener("blur",() => {
-  inputActive = false;
+    createNote(PendingNote);
 })

@@ -1,3 +1,4 @@
+import 'https://omarsanaoui.github.io/note-managment/'
 // data
 const data = [];
 

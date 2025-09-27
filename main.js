@@ -29,12 +29,14 @@ function loadFromStorage() {
   if (savedNotes) {
     const parsed = JSON.parse(savedNotes);
     data.push(...parsed);
-    createNote(data);
   }
   if (savedCounter) {
     IDcounter = parseInt(savedCounter);
   }
+  // render notes right after loading
+  createNote(data);
 }
+
 window.addEventListener("DOMContentLoaded", loadFromStorage);
 
 // add note
@@ -44,7 +46,7 @@ function addNote(text) {
     id: ++IDcounter,
     text: text,
     status: "note-pending",
-    createdAt: new Date().toISOString(),
+    createdAt: new Date().toLocaleString(), // friendlier format
   };
   data.push(newNote);
   saveToStorage();
@@ -101,9 +103,7 @@ notesContainer.addEventListener("click", (event) => {
       saveToStorage();
     }
 
-    noteDiv.classList.toggle("note-pending");
-    noteDiv.classList.toggle("note-done");
-    updateNoteCount();
+    createNote(data); // re-render properly
   }
 });
 

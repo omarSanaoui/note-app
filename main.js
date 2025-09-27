@@ -21,17 +21,32 @@ function hideForm() {
   addNoteForm.style.bottom = "-100%";
 }
 overlay.onclick = hideForm;
-
+let IDcounter = 0;
 function addNote(text) {
   if (!text.trim()) return false;
   const newNote = {
+    id: ++IDcounter,
     text: text,
     status: "note-pending",
     createdAt: new Date().toISOString(),
   };
   data.push(newNote);
+  saveToStorage();
   return true;
 }
+
+function saveToStorage(){
+  localStorage.setItem("data",JSON.stringify(data));
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const savedNotes = localStorage.getItem("data");
+  if(savedNotes){
+    const parseNotes = JSON.parse(savedNotes);
+    data.push(...parseNotes);
+    createNote(data);
+  }
+})
 
 const addNoteBtn = document.querySelector("#addNoteBtn");
 const textarea = document.querySelector("textarea");
@@ -71,9 +86,10 @@ notesContainer.addEventListener("click", (event) => {
     const noteDiv = event.target.parentElement;
     const text = noteDiv.querySelector("p").textContent;
 
-    const note = data.find((n) => n.text == text)
+    const note = data.find((n) => n.id == text)
     if(note){
       note.status = note.status == "note-pending" ? "note-done" : "note-pending";
+      saveToStorage();
     }
     noteDiv.classList.toggle("note-pending");
     noteDiv.classList.toggle("note-done");
@@ -95,16 +111,15 @@ function updateNoteCount() {
 
 const searchInput = document.querySelector(".search_input");
 
-searchInput.addEventListener("input", searchResult);
-
-function searchResult(){
-  const inputValue = searchInput.value.trim();
-  const pattern = new RegExp(inputValue,"i")
+searchInput.addEventListener("input", () => {
+  const inputValue = searchInput.value.trim().toLowerCase();
+  const pattern = new RegExp("^" + inputValue,"i");
   const resultSearch = data.filter((note) => {
     return pattern.test(note.text);
   });
   createNote(resultSearch)
-}
+});
+
 
 const filterAllBtn = document.querySelector(".btn-gray");
 const filterDoneBtn = document.querySelector(".btn-green");
@@ -114,10 +129,10 @@ filterAllBtn.addEventListener("click", () => {
   createNote(data);
 })
 filterDoneBtn.addEventListener("click", () => {
-    doneNote = data.filter((note => note.status == "note-done"));
+    const doneNote = data.filter((note => note.status === "note-done"));
     createNote(doneNote);
 })
 filterPendingBtn.addEventListener("click", () => {
-    PendingNote = data.filter((note => note.status == "note-pending"));
+    const PendingNote = data.filter((note => note.status === "note-pending"));
     createNote(PendingNote);
 })

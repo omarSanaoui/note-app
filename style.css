@@ -17,7 +17,8 @@
 }
 
 body {
-  overflow: hidden;
+  margin: 0;
+
 }
 
 .title {
@@ -47,7 +48,7 @@ body {
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 10px 16px;
   border: none;
   background: #eee;
   border-radius: 25px;
@@ -174,15 +175,16 @@ body {
 #oldest.clicked{
   background-color:#888a888f ;
 }
-
+.buttons_bar,.search_bar,.sort{
+  flex-shrink: 0;
+}
 .notes-container {
-  display: flex;
-  flex-grow: 1;
-  gap: 10px;
-  max-height:70vh;
-  flex-direction: column;
+  flex: 1;       
+  min-height: 0;  
   overflow-y: auto;
-  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   padding-bottom: 10px;
 }
 
@@ -269,25 +271,26 @@ body {
   opacity: 1;
 }
 
+
 .form {
-  position: absolute;
-  z-index: 11;
+  position: fixed;  
+  bottom: -100%; 
+  left: 50%;
+  transform: translateX(-50%);
   width: calc(100% - 30px);
-  background: white;
-  height: 300px;
-  margin: 0 auto;
   max-width: 600px;
+  background: white;
+  z-index: 11;
+  padding: 20px;
   border-top-left-radius: 30px;
   border-top-right-radius: 30px;
-  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  bottom: -100%;
-  left: 0;
-  right: 0;
-  transition: bottom 0.3s 0.1s ease-in-out;
+  transition: bottom 0.3s ease-in-out;
 }
+
+
 
 .form h2 {
   margin-bottom: 15px;

@@ -1,3 +1,5 @@
+@import url('https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css');
+@import url('https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css');
 :root {
   --color-gray: #6a706c;
   --color-green: #2ecc71;
@@ -27,11 +29,13 @@ body {
 }
 
 .container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 600px;
   padding-top: 20px;
   padding-inline: 15px;
   margin: 0 auto;
-  max-width: 600px;
-
 }
 
 .buttons_bar {
@@ -87,7 +91,6 @@ body {
 .search_bar {
   display: flex;
   gap: 15px;
-  margin-bottom: 15px;
 }
 
 .search_bar input {
@@ -107,18 +110,90 @@ body {
   border-radius: 10px;
   font-size: 16px;
 }
+.sort{
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin:15px 0 ;
+}
+.sortBtn{
+  background-color:  #c6ccc983;
+  padding: 12px 25px;
+  border-radius: 30px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+}
+.sortBtn.clicked{
+  background-color:#888a888f ;
+}
+
+.sortChoices{
+  transform: translateX(-120%);
+  gap:10px;
+  overflow: auto;
+  opacity: 0;
+  transition:transform 0.25s ease;
+  scroll-behavior: smooth;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: nowrap;
+}
+.sortChoices::-webkit-scrollbar{
+  display: none;
+}
+.sortChoices.active{
+  display: flex;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.sortChoices button{
+  background-color:  #c6ccc983;
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sortChoices button:hover{
+  background-color:  #acafad83;
+}
+#A-Z.clicked{
+  background-color:#888a888f ;
+}
+#Z-A.clicked{
+  background-color:#888a888f ;
+}
+#newest.clicked{
+  background-color:#888a888f ;
+}
+#oldest.clicked{
+  background-color:#888a888f ;
+}
 
 .notes-container {
   display: flex;
-  gap: 20px;
+  flex-grow: 1;
+  gap: 10px;
+  max-height:70vh;
   flex-direction: column;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
 }
 
+.notes-container::-webkit-scrollbar{
+  display: none;
+}
 /* you you can't see it, you can't style it*/
 /* border:1px solid red,*/
 .note {
   border: 1px solid red;
-  padding: 15px;
+  padding-inline: 15px;
   padding-top: 25px;
   padding-bottom: 30px;
   border-radius: 10px;
@@ -129,10 +204,19 @@ body {
   background: rgba(255, 0, 0, 0.05);
 }
 
+
+.deletebtn{
+  cursor: pointer;
+  margin-left: 4px;
+  font-size: 20px;
+  color: red;
+}
+.deletebtn:hover{
+  color: rgb(170, 9, 9);
+}
 .note button {
   width: 20px;
   height: 20px;
-
   border-radius: 50%;
 }
 
@@ -149,8 +233,11 @@ body {
 }
 
 .note-done button {
-  background: var(--color-green) !important;
+  background: var(--color-green) ;
   cursor: pointer;
+}
+.note-done button:hover {
+  background: var(--color-yellow) ;
 }
 
 .note-pending {
@@ -161,6 +248,9 @@ body {
 .note-pending button {
   background: var(--color-yellow);
   cursor: pointer;
+}
+.note-pending button:hover {
+  background: var(--color-green);
 }
 
 .overlay {

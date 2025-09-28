@@ -26,14 +26,16 @@ function saveToStorage() {
 function loadFromStorage() {
   const savedNotes = localStorage.getItem("data");
   const savedCounter = localStorage.getItem("counter");
+
   if (savedNotes) {
     const parsed = JSON.parse(savedNotes);
     data.push(...parsed);
   }
+
   if (savedCounter) {
     IDcounter = parseInt(savedCounter);
   }
-  // render notes right after loading
+
   createNote(data);
 }
 
@@ -46,7 +48,8 @@ function addNote(text) {
     id: ++IDcounter,
     text: text,
     status: "note-pending",
-    createdAt: new Date().toLocaleString(), // friendlier format
+    createdAt:Date.now(),
+    createdAtString :new Date().toLocaleString()
   };
   data.push(newNote);
   saveToStorage();
@@ -72,7 +75,7 @@ function createNote(notes) {
   notes.forEach((note) => {
     const note_div = document.createElement("div");
     note_div.classList.add("note", note.status);
-    note_div.dataset.id = note.id; // store ID in DOM
+    note_div.dataset.id = note.id;
 
     const note_content = document.createElement("p");
     note_content.textContent = note.text;
@@ -81,10 +84,19 @@ function createNote(notes) {
     check_btn.classList.add("checkbtn");
 
     const timestamp = document.createElement("span");
-    timestamp.textContent = note.createdAt;
+    timestamp.textContent = note.createdAtString;
+
+    const actions_div = document.createElement("div");
+    actions_div.classList.add("actions");
+
+    const delete_btn = document.createElement("i");
+    delete_btn.classList.add("fi","fi-sr-cross-circle","deletebtn");
+
+
+    actions_div.append(check_btn,delete_btn);
 
     note_div.appendChild(note_content);
-    note_div.appendChild(check_btn);
+    note_div.appendChild(actions_div);
     note_div.appendChild(timestamp);
     notesContainer.appendChild(note_div);
   });
@@ -94,7 +106,9 @@ function createNote(notes) {
 // toggle status
 notesContainer.addEventListener("click", (event) => {
   if (event.target.classList.contains("checkbtn")) {
-    const noteDiv = event.target.parentElement;
+    const checkBtn = event.target;
+    const actions = checkBtn.parentElement;
+    const noteDiv = actions.parentElement;
     const id = parseInt(noteDiv.dataset.id); 
     const note = data.find((n) => n.id === id);
 
@@ -103,10 +117,26 @@ notesContainer.addEventListener("click", (event) => {
       saveToStorage();
     }
 
-    createNote(data); // re-render properly
+    createNote(data);
   }
 });
+// delete note
+notesContainer.addEventListener("click",(event)=> {
+  if(event.target.classList.contains("deletebtn")){
+    const deleteBtn = event.target;
+    const actions = deleteBtn.parentElement;
+    const noteDiv = actions.parentElement;
 
+    const id = parseInt(noteDiv.dataset.id); 
+    const index = data.findIndex((n) => n.id === id);
+
+    if(index !== -1){
+      data.splice(index,1);
+      saveToStorage();
+      createNote(data);
+    }
+  }
+})
 // counts
 function updateNoteCount() {
   const all_notes = document.querySelectorAll(".notes-container > .note");
@@ -126,6 +156,62 @@ searchInput.addEventListener("input", () => {
   const resultSearch = data.filter((note) => pattern.test(note.text));
   createNote(resultSearch);
 });
+
+// sort
+const sortBtn = document.querySelector(".sortBtn");
+const sortChoices = document.querySelector(".sortChoices");
+
+sortBtn.addEventListener("click",() => {
+  sortChoices.classList.toggle("active");
+  sortBtn.classList.toggle("clicked");
+})
+
+//sort A-Z
+const sortBtnAZ = document.querySelector("#A-Z");
+
+sortBtnAZ.addEventListener("click", () => {
+  setActive(sortBtnAZ);
+  const sorted = [...data].sort((a, b) => 
+    a.text.localeCompare(b.text)
+  );
+  createNote(sorted);
+});
+
+//sort Z-A
+const sortBtnZA = document.querySelector("#Z-A");
+
+sortBtnZA.addEventListener("click", () => {
+  setActive(sortBtnZA);
+  const sorted = [...data].sort((a, b) => 
+    b.text.localeCompare(a.text)
+  );
+  createNote(sorted);
+});
+
+//sort newest
+const sortBtnNewest = document.querySelector("#newest");
+
+sortBtnNewest.addEventListener("click",() => {
+  setActive(sortBtnNewest);
+  const sorted = [...data].sort((a,b)=>b.createdAt - a.createdAt);
+  createNote(sorted);
+})
+
+//sort oldest
+const sortBtnOldest = document.querySelector("#oldest");
+
+sortBtnOldest.addEventListener("click",() => {
+  setActive(sortBtnOldest);
+  const sorted = [...data].sort((a,b)=>a.createdAt - b.createdAt);
+  createNote(sorted);
+})
+
+//active sort
+const sortBtns = [sortBtnAZ, sortBtnZA, sortBtnNewest, sortBtnOldest];
+function setActive(activeBtn){
+  sortBtns.forEach((btn)=> btn.classList.remove("clicked"))
+  activeBtn.classList.add("clicked")
+}
 
 // filters
 document.querySelector(".btn-gray").addEventListener("click", () => createNote(data));

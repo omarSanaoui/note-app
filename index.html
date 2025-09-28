@@ -18,36 +18,46 @@
   <div class="container">
     <div class="display">
       <h1 class="title">My Priorities</h1>
-    <div class="buttons_bar">
-      <button class="btn btn-gray">
-        <span> 0 </span>
-        <span> All notes </span>
-      </button>
-      <button class="btn btn-green">
-        <span> 0 </span>
-        <span> Done </span>
-      </button>
-      <button class="btn btn-yellow">
-        <span> 0 </span>
-        <span> Pending </span>
-      </button>
-    </div>
+      <div class="buttons_bar">
+        <button class="btn btn-gray">
+          <span> 0 </span>
+          <span> All notes </span>
+        </button>
+        <button class="btn btn-green">
+          <span> 0 </span>
+          <span> Done </span>
+        </button>
+        <button class="btn btn-yellow">
+          <span> 0 </span>
+          <span> Pending </span>
+        </button>
+      </div>
 
-    <div class="search_bar">
-      <input type="text" class="search_input" placeholder="Search note..." />
-      <button id="showFormBtn">Add</button>
-    </div>
+      <div class="search_bar">
+        <input type="text" class="search_input" placeholder="Search note..." />
+        <button id="showFormBtn">Add</button>
+      </div>
 
-    <div class="notes-container">
+      <div class="sort">
+        <i class="fi fi-rr-sort-alt sortBtn"></i>
+        <div class="sortChoices">
+          <button id="A-Z">Alphabet:A-Z</button>
+          <button id="Z-A">Alphabet:Z-A</button>
+          <button id="newest">Date: Newest</button>
+          <button id="oldest">Date: Oldest</button>
+        </div>
+      </div>
+
+      <div class="notes-container">
+      </div>
+      <form class="form">
+        <h2>Add Note</h2>
+        <label for="">Text :</label>
+        <textarea name="" id="" placeholder="Add text"></textarea>
+        <button type="button" id="addNoteBtn">Add</button>
+      </form>
     </div>
-    <form class="form">
-      <h2>Add Note</h2>
-      <label for="">Text :</label>
-      <textarea name="" id="" placeholder="Add text"></textarea>
-      <button type="button" id="addNoteBtn">Add</button>
-    </form>
-  </div>
-  <script src="./main.js"></script>
+    <script src="./main.js"></script>
 </body>
 
 </html>
